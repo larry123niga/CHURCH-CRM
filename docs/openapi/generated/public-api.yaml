@@ -372,7 +372,7 @@ paths:
                   Zip: { type: string }
                 type: object
         '400':
-          description: 'Validation error'
+          description: 'Validation error, or more people than one registration may include'
           content:
             application/json:
               schema:
@@ -382,6 +382,14 @@ paths:
                 type: object
         '401':
           description: 'Person validation error or registration disabled'
+        '429':
+          description: 'Too many registrations from this address; nothing was saved'
+          content:
+            application/json:
+              schema:
+                properties:
+                  message: { type: string }
+                type: object
   /api/public/register/person:
     post:
       tags:
@@ -458,6 +466,14 @@ paths:
                 properties:
                   error: { type: string, example: 'Validation Error' }
                   failures: { type: array, items: { type: string } }
+                type: object
+        '429':
+          description: 'Too many registrations from this address; nothing was saved'
+          content:
+            application/json:
+              schema:
+                properties:
+                  message: { type: string }
                 type: object
 tags:
   -
